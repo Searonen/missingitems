@@ -1,0 +1,133 @@
+/* --- 1. רקע וטקסטורה --- */
+body {
+    background-color: #2c005c;
+    background-image: url('photos/texture.jpg');
+    background-blend-mode: multiply;
+    background-size: cover;
+    margin: 0;
+    overflow: hidden; 
+    min-height: 100vh;
+}
+
+/* --- 2. אנימציות --- */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes march {
+    to { stroke-dashoffset: 24; }
+}
+
+/* --- 3. רהיטים --- */
+.circle {
+    position: absolute;
+    width: 1000px; 
+    height: 1000px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s ease-out;
+    animation: fadeIn 5s ease-out;
+    z-index: 5; /* רהיטים מאחורי הכל */
+}
+
+.circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.bed { top: 34%; left: 30%; width: 500px; height: 500px; } 
+.dresser { top: 24%; left: 18%; width: 350px; height: 350px; }
+.nightstand { top: 10%; left: 10%; width: 200px; height: 200px; }
+.door { top: 15%; left: 64%; width: 450px; height: 450px; }
+.window { top: 8%; left: 33%; width: 400px; height: 400px; }
+
+
+/* שינוי הצבעים של הציור שלי */
+
+/* לציור לבן נקי */
+.circle {
+    filter: brightness(0) invert(1);
+}
+
+
+
+
+/* --- 4. אובייקטים צועדים --- */
+.marching {
+    position: absolute;
+    width: 80px; 
+    height: auto;
+    cursor: pointer;
+    opacity: 0;
+    animation: fadeIn 1.2s ease-out forwards;
+    z-index: 60; /* מעל הרהיטים */
+    transition: transform 0.2s;
+}
+
+.marching path {
+    fill: none;
+    stroke: rgb(229, 7, 7);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 12, 12;
+    animation: march 0.8s linear infinite;
+}
+
+.marching:hover path { stroke: rgb(172, 37, 55); }
+
+.ring-pos { top: 10%; left: 10%; }
+.mishmish-pos { top: 20%; left: 30%; }
+.money-pos { top: 100%; left: 100%; }
+.key-pos { top: 15%; left: 60%; }
+.bug-pos { top: 60%; left: 70%; }
+.plant-pos { top: 70%; left: 20%; }
+
+/* --- 5. מנגנון הסגירה והטקסט --- */
+
+#close-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: transparent;
+    z-index: 50; /* מתחת לאובייקטים ולטקסט, מעל הרהיטים */
+    display: none;
+}
+
+.content-wrapper {
+    position: fixed;
+    top: 40px; 
+    right: 10%;
+    width: 80%;
+    text-align: right;
+    direction: rtl;
+    z-index: 100;
+    pointer-events: none !important; /* שהטקסט לא יחסום את הלחיצה */
+}
+
+.content {
+    font-family: 'Secular One', sans-serif;
+    font-size:px; 
+    font-weight: bold;
+    line-height: 1.3;
+    color: #ffffff;
+}
+
+.sentence-unit {
+    display: inline; 
+    opacity: 0;
+    transition: opacity 2s ease-in;
+}
+
+.separator {
+    margin: 0 10px;
+    color: #ffffff;
+    display: inline;
+}
+
+summary { list-style: none; outline: none; }
+summary::-webkit-details-marker { display: none; }
+

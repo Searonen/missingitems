@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Site as a House</title>
+    <link rel="preload" href="https://fonts.gstatic.com/s/secularone/v17/8Q3S9S0YvH7YI7zX.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Secular+One&display=block" rel="stylesheet">
+    <style>
+        /* --- 1. רקע וטקסטורה --- */
+        body {
+            background-color: #2c005c;
+            background-image: url('photos/texture.jpg');
+            background-blend-mode: multiply;
+            background-size: cover;
+            margin: 0;
+            overflow: hidden; 
+            min-height: 100vh;
+            padding-top: 45px;
+            box-sizing: border-box;
+        }
+
+        /* --- עיצוב הסרגל העליון (Header) --- */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: calc(100% - 40px);
+            height: 45px;
+            background-color: rgba(44, 0, 92, 0.8);
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 20000;
+            font-family: 'Secular One', sans-serif;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 3s ease-out;
+        }
+
+        .separator-bar {
+            margin: 0 15px;
+            opacity: 0.6;
+        }
+
+        .logo {
+            font-weight: bold;
+        }
+
+        /* הפכנו את הכותרת ללחיצה */
+        .location {
+            font-size: 0.9em;
+            opacity: 0.8;
+            cursor: pointer;
+            user-select: none;
+            transition: opacity 0.2s;
+        }
+        .location:hover {
+            opacity: 1;
+        }
+
+        /* אלמנט חדש עבור הטקסט הרץ בתוך ה-header */
+        .header-running-text {
+            font-size: 0.9em;
+            margin-right: 15px; /* רווח מהכותרת */
+            color: #ff7688; /* צבע שונה כדי שיבלוט, אפשר לשנות ל-white */
+            white-space: nowrap;
+        }
+
+        /* --- 2. אנימציות --- */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes march {
+            to { stroke-dashoffset: 24; }
+        }
+
+        /* --- 3. רהיטים --- */
+        .circle {
+            position: absolute;
+            width: 1000px; 
+            height: 1000px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform 0.2s ease-out;
+            animation: fadeIn 5s ease-out;
+            z-index: 5;
+            filter: brightness(0) invert(1);
+        }
+
+        .circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .bed { top: 35%; left: 18%; width: 500px; height: 500px; } 
+        .dresser { top: 35%; left: 7%; width: 350px; height: 350px; }
+        .nightstand { top: 45%; left: 42%; width: 200px; height: 200px; }
+        .door { top: 23%; left: 65%; width: 450px; height: 450px; }
+        .window { top: 10%; left: 49%; width: 400px; height: 400px; }
+
+        /* --- 4. אובייקטים צועדים --- */
+        .story-details {
+            position: fixed;
+            z-index: 110;
+            width: 80px;
+            height: 80px;
+            transition: transform 0.2s ease-out;
+        }
+
+        .marching {
+            position: absolute;
+            width: 80px; 
+            height: auto;
+            cursor: pointer;
+            opacity: 0;
+            animation: fadeIn 1.2s ease-out forwards;
+            pointer-events: all !important;
+            z-index: 10;
+            transition: transform 0.2s;
+        }
+
+        .marching path {
+            fill: none;
+            stroke: rgb(229, 7, 7);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 12, 12;
+            animation: march 0.8s linear infinite;
+        }
+
+        .marching:hover path { stroke: rgb(255, 118, 136); }
+
+        .ring-pos     { top: 38%; left: 15%; }
+        .mishmish-pos { top: 62%; left: 28%; }
+        .money-pos    { top: 43%; left: 45.5%; }
+        .key-pos      { top: 44%; left: 70%; }
+        .bug-pos      { top: 67%; left: 54%; }
+        .plant-pos    { top: 35%; left: 62%; }
+
+        /* --- 5. מנגנון הטקסט --- */
+        #close-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: transparent; /* שונה לשקוף כדי שלא תהיה שכבה כהה */
+            z-index: 50;
+            display: none;
+        }
+
+        .content-wrapper {
+            position: fixed;
+            top: 80px;
+            right: 10%;
+            width: 80%;
+            text-align: right;
+            direction: rtl;
+            display: block; 
+            z-index: 9999; 
+            pointer-events: none !important;
+        }
+
+        .content {
+            font-family: 'Secular One', sans-serif;
+            font-size: 45px; 
+            font-weight: bold;
+            line-height: 1.4;
+            color: #ffffff;
+            white-space: pre-wrap; 
+        }
+
+        summary { list-style: none; outline: none; }
+        summary::-webkit-details-marker { display: none; }
+        
+    </style>
+</head>
+<body>
+
+<header class="top-bar">
+    <div class="logo">חפצים שניתן לאבד</div>
+    <div class="separator-bar">|</div>
+    <div class="location" id="location-btn">איפה אני?</div>
+    <span class="header-running-text" id="header-text-container"></span>
+</header>
+
+<div id="close-overlay"></div>
+<audio id="bg-music" src="Ballerina.mp3" loop></audio>
+
+<div class="container">
+    <div class="circle bed"><img src="photos/bed.png" alt="bed"></div>
+    <div class="circle nightstand"><img src="photos/nightstand.png" alt="nightstand"></div>
+    <div class="circle dresser"><img src="photos/dresser.png" alt="dresser"></div>
+    <div class="circle window"><img src="photos/window.PNG" alt="window"></div>
+    <div class="circle door"><img src="photos/door.png" alt="door"></div>
+</div>
+
+<details class="story-details money-pos" data-item="money">
+    <summary><svg class="marching" viewBox="0 0 110 110"><path d="M45,30 L45,15 L55,25 M20,55 L10,55 L10,45 L20,45 M90,55 C90,70 80,80 65,80 M45,80 C30,80 20,70 20,55 M90,55 C90,40 80,30 65,30 L45,30 C30,30 20,40 20,55 M45,80 L45,90 L55,90 L55,80 M65,80 L65,90 L75,90 L75,80" /></svg></summary>
+</details>
+
+<details class="story-details plant-pos" data-item="plant">
+    <summary><svg class="marching" viewBox="0 0 110 110"><path d="M22,50 L88,50 L88,62 L22,62 Z M26,62 L84,62 L78,98 L32,98 Z" /></svg></summary>
+</details>
+
+<details class="story-details bug-pos" data-item="bug">
+    <summary><svg class="marching" viewBox="0 0 110 110"><path d="M95,55 C95,48 85,40 60,40 C35,40 25,48 20,55 C25,62 35,70 60,70 C85,70 95,62 95,55 Z M28,50 Q15,40 10,35 M28,60 Q15,70 10,75 M45,40 L42,30 M55,40 L55,30 M65,40 L68,30 M45,70 L42,80 M55,70 L55,80 M65,70 L68,80" /></svg></summary>
+</details>
+
+<details class="story-details ring-pos" data-item="ring">
+    <summary><svg class="marching" viewBox="0 0 110 110"><path d="M25,30 A5,5 0 0,1 30,25 L70,25 A5,5 0 0,1 75,30 L75,70 L25,70 Z" /></svg></summary>
+</details>
+
+<details class="story-details mishmish-pos" data-item="mishmish">
+    <summary>
+        <svg class="marching" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+            <path d="M55,32 
+                     A14,14 0 1,1 55,4 
+                     L55,4 
+                     C62.7,4 69,10.3 69,18 
+                     L78,21 
+                     L67,26 
+                     C65.5,29.5 61,32 55,32 
+                     Z 
+                     M55,32 
+                     C68.8,32 80,43.2 80,57 
+                     A25,18 0 1,1 30,57 
+                     C30,43.2 41.2,32 55,32 
+                     Z" 
+                  fill="none" 
+                  stroke="currentColor" 
+                  stroke-width="2" />
+        </svg>
+    </summary>
+</details>
+
+<details class="story-details key-pos" data-item="key">
+    <summary><svg class="marching" viewBox="0 0 110 110"><path d="M30,40 A15,15 0 1,1 60,40 A15,15 0 1,1 30,40 M55,40 L90,40 L90,50 M80,40 L80,50" /></svg></summary>
+</details>
+
+<div class="content-wrapper">
+    <div class="content" id="text-container"></div>
+</div>
+
+<script>
+    // פונקציה שמפעילה את המוזיקה בלחיצה הראשונה באתר (עוקף חסימת דפדפנים)
+    function playBackgroundMusic() {
+        const music = document.getElementById('bg-music');
+        music.play().then(() => {
+            document.removeEventListener('click', playBackgroundMusic);
+        }).catch(error => {
+            console.log("הדפדפן חסם ניגון אוטומטי, ממתין לאינטראקציה");
+        });
+    }
+    document.addEventListener('click', playBackgroundMusic);
+
+    const interactiveElements = document.querySelectorAll('.circle, .story-details');
+    
+    interactiveElements.forEach(item => {
+        item.addEventListener('mousemove', (e) => {
+            const rect = item.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            const deltaX = e.clientX - centerX;
+            const deltaY = e.clientY - centerY;
+            item.style.transform = `scale(1.2) translate(${deltaX * 0.3}px, ${deltaY * 0.3}px)`;
+        });
+        
+        item.addEventListener('mouseleave', () => {
+            item.style.transform = `translate(0, 0) scale(1)`;
+        });
+    });
+
+    const allStories = {
+        key: ["איבדתי את המחזיק מפתחות שלי לפני שבוע", "איבדתי איתו גם את המפתחות עצמם", "זה בסדר.. שיכפלתי", "היה לי את המחזיק הזה יותר מעשור", "ילדה קטנה מפליימוביל", "היה אפשרי לגרום לה לשבת ולנופף בידיים", "אומרים שאנשים יכולים להתחבר לכל דבר עם פרצוף", "אחרי 10 שנים", "יכול להיות שאני דואגת לה", "אפילו מתגעגעת", "כאילו גם לב מפלסטיק יכול לפעום אם אוהבים אותו מספיק", "כאילו באמת"],
+        ring: ["הייתה לי טבעת אחת", "שממש אהבתי וממש התרגשתי כשקניתי אותה", "איבדתי אותה ברכבת הקלה", "או בתחנה", "או בדרך אליה", "היא קטנה אבל נוצצת", "אם לא הצלחתי למצוא אותה כשחיפשתי אותה", "מה הסיכויים שמישהו יצליח למצוא אותה בלי לחפש?"],
+        mishmish: ["אבא קנה לי בובת וובקינז של ציפור", "קראתי לה משמש", "כי הייתה לה בטן כתמתמה", "כשההורים התגרשו והחליטו למכור את הבית", "קצת אחרי שאבא שלי עזב", "וקצת לפני שהיינו צריכים לעזוב גם אנחנו", "עשינו מכירת חצר", "מאז לא מצאתי את משמש בכלל", "אני מניחה שאיזשהו ילד קנה אותה בטעות", "ואני מניחה שגם הוא יכול לאהוב אותה", "אז אני צריכה להיות בוגרת ולחשוב לטובתו", "לטובת המשפחה", "אני בת 24 היום", "ואני עדיין זוכרת כמה עצובה הייתי כשזה קרה"],
+        plant: ["השותף הקודם השאיר לי המון עציצים", "משחק הישרדות", "הם מתו לי אחד אחד", "זה לא היה בכוונה", "לקח לי המון זמן לזרוק את העציץ", "לרג'ינה ספקטור יש שיר", "על זה שהפרחים שהמאהב שלה נתן לה מרקיבים", "אבל שהיא עוד מחכה לפקעות שיפתחו", "ולי אין שום סיבה", "אני סתם קצת אגרנית", "וזה סתם כבד לי"],
+        bug: ["מריה רגילה לקור", "היא לא ידעה איך להתמודד עם זה", "שהבית שלה היה מלא במקקים", "כשהיא הזמינה מדביר", "אמרתי לה שהמדביר לא באמת הורג את כולם", "רק הורג מספיק כדי לגרום להם להבין שהם צריכים ללכת לחיות במקום אחר", "בדירות אחרות (למשל)", "היא שאלה אותי אם זה תמיד ככה כאן", "ואמרתי לה", "שזה תמיד ככה בכל העולם", "אני חושבת", "שחשבנו את אותן מחשבות לפעמים", "פשוט ששלה היו עם מבטא"],
+        money: ["הקמנו קיוסק במבואה", "ודף תורנויות עבורו", "רצינו שיהיה לנו נשף גדול", "של ילדים גדולים", "ושנעשה את הכל גדול בעצמנו", "זיו ואני למדנו באותה הכיתה", "הוא היה האחראי", "וזה שהודיע לנו כאשר הכסף נגנב", "3000 או 4000 שקל..", "אני לא זוכרת", "בסוף לא היה לנו נשף בכלל", "כי הייתה קורונה", "אבל עד היום", "פעם בשנה, בלי לפספס", "מישהו שולח בקבוצה בוואטספ", "״מי שגנב את הכסף שיגיד", "אתה לא חייב להחזיר", "אנחנו פשוט סקרנים לדעת מי אתה״"]
+    };
+
+    const container = document.getElementById('text-container');
+    const overlay = document.getElementById('close-overlay');
+    let isTyping = false;
+    let typeTimeout;
+
+    // --- קוד חדש לניהול הטקסט ב-Header ---
+    const headerBtn = document.getElementById('location-btn');
+    const headerContainer = document.getElementById('header-text-container');
+    let headerTimeout;
+    
+    // כאן ניתן להגדיר איזה טקסט ירוץ כשלוחצים על "איפה אני?"
+    const headerStory = "יש המון דברים שניתן לאבד: מפתחות, בגדים, תכשיטים.. זכרונות, הזדמנויות, רגשות, אנשים..  זה שמשהו הלך לאיבוד לא אומר שיש פחות, אלא שיש יותר שאין. תשאל והם יספרו לך על עצמם.";
+
+    function forceClose() {
+        clearTimeout(typeTimeout);
+        isTyping = false;
+        container.innerHTML = '';
+        overlay.style.display = 'none';
+        document.querySelectorAll('.story-details').forEach(det => det.open = false);
+    }
+
+    // פונקציית כתיבה ספציפית ל-Header
+    function typeWriterHeader(text, index, interval) {
+        if (index < text.length) {
+            headerContainer.innerHTML += text.charAt(index);
+            headerTimeout = setTimeout(() => typeWriterHeader(text, index + 1, interval), interval);
+        } else {
+            // מוחק את הטקסט אוטומטית אחרי 7 שניות מסיום הכתיבה
+            headerTimeout = setTimeout(() => { headerContainer.innerHTML = ''; }, 7000);
+        }
+    }
+
+    function startHeaderStory() {
+        clearTimeout(headerTimeout); // ניקוי ריצות קודמות אם נלחץ שוב ושוב
+        headerContainer.innerHTML = ''; // איפוס הטקסט
+        
+        // מהירות הדפסה (50 מילישניות לכל אות)
+        const interval = 50; 
+        typeWriterHeader(headerStory, 0, interval);
+    }
+
+    // מאזין ללחיצה על כפתור "איפה אני?"
+    headerBtn.addEventListener('click', startHeaderStory);
+    // -------------------------------------
+
+    function typeWriter(text, index, interval) {
+        if (index < text.length) {
+            container.innerHTML += text.charAt(index);
+            typeTimeout = setTimeout(() => typeWriter(text, index + 1, interval), interval);
+        } else {
+            isTyping = false;
+            typeTimeout = setTimeout(forceClose, 10000);
+        }
+    }
+
+    async function startStory(itemName) {
+        forceClose(); 
+        overlay.style.display = 'block';
+        await document.fonts.ready;
+
+        const fullText = allStories[itemName].join(" | ");
+        isTyping = true;
+        
+        const interval = 18000 / fullText.length;
+        typeWriter(fullText, 0, interval);
+    }
+
+    overlay.addEventListener('click', forceClose);
+
+    document.querySelectorAll('.story-details').forEach(det => {
+        det.addEventListener('toggle', function() {
+            if (this.open) {
+                document.querySelectorAll('.story-details').forEach(other => {
+                    if (other !== this) other.open = false;
+                });
+                startStory(this.getAttribute('data-item'));
+            }
+        });
+    });
+</script>
+</body>
+</html>
